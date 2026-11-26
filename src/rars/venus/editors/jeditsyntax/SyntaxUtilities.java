@@ -11,6 +11,7 @@ package rars.venus.editors.jeditsyntax;
 
 import rars.Globals;
 import rars.venus.editors.jeditsyntax.tokenmarker.Token;
+import rars.venus.util.Theme;
 
 import javax.swing.*;
 import javax.swing.text.Segment;
@@ -93,6 +94,21 @@ public class SyntaxUtilities {
 
         // SyntaxStyle constructor params: color, italic?, bold?
         // All need to be assigned even if not used by language (no gaps in array)
+        if (Theme.isDark()) {
+            styles[Token.NULL] = new SyntaxStyle(Theme.DARK_FOREGROUND, false, false);
+            styles[Token.COMMENT1] = new SyntaxStyle(new Color(0x72A673), true, false);
+            styles[Token.COMMENT2] = new SyntaxStyle(new Color(0xD47691), true, false);
+            styles[Token.KEYWORD1] = new SyntaxStyle(new Color(0x66A8FF), false, false);
+            styles[Token.KEYWORD2] = new SyntaxStyle(new Color(0xDF7FE0), false, false);
+            styles[Token.KEYWORD3] = new SyntaxStyle(new Color(0xF28B66), false, false);
+            styles[Token.LITERAL1] = new SyntaxStyle(new Color(0x7EC87E), false, false);
+            styles[Token.LITERAL2] = new SyntaxStyle(new Color(0x7EC87E), false, false);
+            styles[Token.LABEL] = new SyntaxStyle(Theme.DARK_FOREGROUND, true, false);
+            styles[Token.OPERATOR] = new SyntaxStyle(Theme.DARK_FOREGROUND, false, true);
+            styles[Token.INVALID] = new SyntaxStyle(new Color(0xFF5555), false, false);
+            styles[Token.MACRO_ARG] = new SyntaxStyle(new Color(0xE5C07B), false, false);
+            return styles;
+        }
         styles[Token.NULL] = new SyntaxStyle(Color.black, false, false);
         styles[Token.COMMENT1] = new SyntaxStyle(new Color(0x00CC33), true, false);//(Color.black,true,false);
         styles[Token.COMMENT2] = new SyntaxStyle(new Color(0x990033), true, false);

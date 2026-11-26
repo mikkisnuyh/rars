@@ -4,6 +4,7 @@ import rars.Globals;
 import rars.venus.registers.ControlAndStatusWindow;
 import rars.venus.registers.FloatingPointWindow;
 import rars.venus.registers.RegistersWindow;
+import rars.venus.util.Theme;
 
 import javax.swing.*;
 import javax.swing.event.ChangeEvent;
@@ -76,7 +77,7 @@ public class MainPane extends JTabbedPane {
 
         this.setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT);
         this.addTab(editTabTitle, editTabIcon, editTabbedPane);
-        this.setForeground(Color.black);
+        this.setForeground(Theme.foreground());
 
         this.addTab(executeTabTitle, executeTabIcon, executeTab);
 

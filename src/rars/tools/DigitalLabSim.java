@@ -3,6 +3,7 @@ package rars.tools;
 import rars.Globals;
 import rars.riscv.hardware.*;
 import rars.util.Binary;
+import rars.venus.util.Theme;
 
 import javax.swing.*;
 import java.awt.*;
@@ -296,6 +297,8 @@ public class DigitalLabSim extends AbstractToolAndApplication {
     }
 
     public class HexaKeyboard extends JPanel {
+        private final Color keyBackground = Theme.pick(Color.WHITE, Theme.DARK_SURFACE_ALT);
+        private final Color keyPressedBackground = Theme.pick(Color.GREEN, new Color(0x1F5E2E));
         public JButton[] button;
 
         public HexaKeyboard() {
@@ -305,7 +308,7 @@ public class DigitalLabSim extends AbstractToolAndApplication {
             button = new JButton[16];
             for (i = 0; i < 16; i++) {
                 button[i] = new JButton(Integer.toHexString(i));
-                button[i].setBackground(Color.WHITE);
+                button[i].setBackground(keyBackground);
                 button[i].setMargin(new Insets(10, 10, 10, 10));
                 button[i].addMouseListener(new EcouteurClick(i));
                 this.add(button[i]);
@@ -316,7 +319,7 @@ public class DigitalLabSim extends AbstractToolAndApplication {
             int i;
             KeyBoardValueButtonClick = -1;
             for (i = 0; i < 16; i++) {
-                button[i].setBackground(Color.WHITE);
+                button[i].setBackground(keyBackground);
             }
         }
 
@@ -345,10 +348,10 @@ public class DigitalLabSim extends AbstractToolAndApplication {
                     KeyBoardValueButtonClick = -1;
                     updateMMIOControlAndData(OUT_ADRESS_HEXA_KEYBOARD, 0);
                     for (i = 0; i < 16; i++)
-                        button[i].setBackground(Color.WHITE);
+                        button[i].setBackground(keyBackground);
                 } else { // new button pressed
                     KeyBoardValueButtonClick = buttonValue;
-                    button[KeyBoardValueButtonClick].setBackground(Color.GREEN);
+                    button[KeyBoardValueButtonClick].setBackground(keyPressedBackground);
                     if (KeyboardInterruptOnOff) {
                         InterruptController.registerExternalInterrupt(EXTERNAL_INTERRUPT_HEXA_KEYBOARD);
                     }

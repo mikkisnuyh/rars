@@ -1,6 +1,7 @@
 package rars.venus.settings;
 
 import rars.Globals;
+import rars.venus.util.Theme;
 import rars.riscv.hardware.MemoryConfiguration;
 import rars.riscv.hardware.MemoryConfigurations;
 import rars.simulator.Simulator;
@@ -120,7 +121,7 @@ public class SettingsMemoryConfigurationAction extends GuiAction {
                 choices.add(button);
                 chooserPanel.add(button);
             }
-            chooserPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Color.BLACK)
+            chooserPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(Theme.pick(Color.BLACK, Theme.DARK_BORDER))
                     , "Configuration"));
             return chooserPanel;
         }

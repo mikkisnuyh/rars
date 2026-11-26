@@ -27,6 +27,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 package rars.tools;//.bhtsim;
 
+import rars.venus.util.Theme;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
 import java.awt.*;
@@ -92,17 +94,17 @@ public class BHTSimGUI extends JPanel {
     /**
      * constant for the color that highlights the current BHT entry
      */
-    public final static Color COLOR_PREPREDICTION = Color.yellow;
+    public final static Color COLOR_PREPREDICTION = Theme.pick(Color.yellow, new Color(0x6E5D12));
 
     /**
      * constant for the color to signal a correct prediction
      */
-    public final static Color COLOR_PREDICTION_CORRECT = Color.green;
+    public final static Color COLOR_PREDICTION_CORRECT = Theme.pick(Color.green, new Color(0x1F5E2E));
 
     /**
      * constant for the color to signal a misprediction
      */
-    public final static Color COLOR_PREDICTION_INCORRECT = Color.red;
+    public final static Color COLOR_PREDICTION_INCORRECT = Theme.pick(Color.red, new Color(0x8A2626));
 
     /**
      * constant for the String representing "take the branch"
@@ -161,6 +163,9 @@ public class BHTSimGUI extends JPanel {
         theTable.setDefaultRenderer(String.class, defRenderer);
 
         theTable.setSelectionBackground(BHTSimGUI.COLOR_PREPREDICTION);
+        if (Theme.isDark()) {
+            theTable.setSelectionForeground(Color.WHITE);
+        }
         theTable.setSelectionMode(ListSelectionModel.SINGLE_INTERVAL_SELECTION);
 
         return theTable;

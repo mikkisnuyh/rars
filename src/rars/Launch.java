@@ -11,6 +11,7 @@ import rars.util.Binary;
 import rars.util.FilenameFinder;
 import rars.util.MemoryDump;
 import rars.venus.VenusUI;
+import rars.venus.util.Theme;
 import rars.api.Options;
 
 import javax.swing.*;
@@ -236,6 +237,7 @@ public class Launch {
                     public void run() {
                         //Turn off metal's use of bold fonts
                         //UIManager.put("swing.boldMetal", Boolean.FALSE);
+                        Theme.install();
                         new VenusUI("RARS " + Globals.version, filenameList);
                     }
                 });

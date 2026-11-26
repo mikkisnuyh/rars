@@ -1,6 +1,7 @@
 package rars.venus.registers;
 
 import rars.venus.VenusUI;
+import rars.venus.util.Theme;
 
 import javax.swing.*;
 import java.awt.Color;
@@ -66,7 +67,7 @@ public class RegistersPane extends JTabbedPane {
         this.addTab("Registers", regsTab);
         this.addTab("Floating Point", fpTab);
         this.addTab("Control and Status", csrTab);
-        this.setForeground(Color.black);
+        this.setForeground(Theme.foreground());
 
         this.setToolTipTextAt(0, "CPU registers");
         this.setToolTipTextAt(1, "Floating point unit registers");

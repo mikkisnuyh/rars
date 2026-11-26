@@ -13,6 +13,7 @@ package rars.venus.editors.jeditsyntax;
 
 import rars.venus.editors.jeditsyntax.tokenmarker.Token;
 import rars.venus.editors.jeditsyntax.tokenmarker.TokenMarker;
+import rars.venus.util.Theme;
 
 import javax.swing.*;
 import javax.swing.text.Segment;
@@ -49,8 +50,8 @@ public class TextAreaPainter extends JComponent implements TabExpander {
         setCursor(Cursor.getPredefinedCursor(Cursor.TEXT_CURSOR));
 
         setFont(new Font("Courier New" /*"Monospaced"*/, Font.PLAIN, 14));
-        setForeground(Color.black);
-        setBackground(Color.white);
+        setForeground(Theme.foreground());
+        setBackground(Theme.surface());
 
         tabSizeChars = defaults.tabSize;
         blockCaret = defaults.blockCaret;

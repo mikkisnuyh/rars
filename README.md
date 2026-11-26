@@ -32,6 +32,14 @@ Running the script `./build-jar.sh` on a Unix system will build `rars.jar`.
 
 ![Screenshot of sample program](screenshot.png)
 
+## Dark mode
+
+Enable **Settings → Dark mode** and restart RARS. The whole IDE (editor syntax colors, Execute tab
+tables, help, tools) switches to a dark theme. Any colors you customized under *Settings → Editor...* or
+*Settings → Highlighting...* are kept; tick their "Default" checkboxes to pick up the dark defaults.
+
+![Screenshot of dark mode](screenshot-dark.png)
+
 ## Changes from MARS 4.5
 
 RARS was built on MARS 4.5 and owes a lot to the development of MARS; its

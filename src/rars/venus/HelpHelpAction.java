@@ -3,12 +3,14 @@ package rars.venus;
 import rars.Globals;
 import rars.assembler.Directives;
 import rars.riscv.*;
+import rars.venus.util.Theme;
 
 import javax.swing.*;
 import javax.swing.event.HyperlinkEvent;
 import javax.swing.event.HyperlinkListener;
 import javax.swing.text.html.HTMLDocument;
 import javax.swing.text.html.HTMLFrameHyperlinkEvent;
+import javax.swing.text.html.StyleSheet;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -68,7 +70,7 @@ public class HelpHelpAction extends GuiAction {
     }
 
     // Light gray background color for alternating lines of the instruction lists
-    static Color altBackgroundColor = new Color(0xEE, 0xEE, 0xEE);
+    static Color altBackgroundColor = Theme.pick(new Color(0xEE, 0xEE, 0xEE), Theme.DARK_SURFACE_ALT);
 
     /**
      * Separates Instruction name descriptor from detailed (operation) description
@@ -127,6 +129,19 @@ public class HelpHelpAction extends GuiAction {
     }
 
 
+    private static void applyDarkHtmlStyle(JEditorPane pane) {
+        if (!Theme.isDark()) {
+            return;
+        }
+        pane.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, Boolean.TRUE);
+        if (pane.getDocument() instanceof HTMLDocument) {
+            StyleSheet ss = ((HTMLDocument) pane.getDocument()).getStyleSheet();
+            ss.addRule("body { color: #dfe1e5; background-color: #1e1f22; }");
+            ss.addRule("a { color: #66a8ff; }");
+            ss.addRule("table, th, td { border-color: #43454a; color: #dfe1e5; }");
+        }
+    }
+
     // Create panel containing Help Info read from html document.
     private JPanel createHTMLHelpPanel(String filename) {
         JPanel helpPanel = new JPanel(new BorderLayout());
@@ -135,6 +150,7 @@ public class HelpHelpAction extends GuiAction {
         try {
             StringBuilder text = loadFiletoStringBuilder(Globals.helpPath + filename);
             helpDisplay = new JEditorPane("text/html", text.toString());
+            applyDarkHtmlStyle(helpDisplay);
             helpDisplay.setEditable(false);
             helpDisplay.setCaretPosition(0); // assure top of document displayed
             helpScrollPane = new JScrollPane(helpDisplay, JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,
@@ -157,6 +173,7 @@ public class HelpHelpAction extends GuiAction {
         try {
             StringBuilder text = loadFiletoStringBuilder("/License.txt").append("</pre>");
             copyrightDisplay = new JEditorPane("text/html", "<pre>" + text.toString());
+            applyDarkHtmlStyle(copyrightDisplay);
             copyrightDisplay.setEditable(false);
             copyrightDisplay.setCaretPosition(0); // assure top of document displayed
             copyrightScrollPane = new JScrollPane(copyrightDisplay, JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,
@@ -188,7 +205,7 @@ public class HelpHelpAction extends GuiAction {
     // Set up MIPS help tab.  Most contents are generated from instruction set info.
     private JPanel createHelpInfoPanel() {
         JPanel helpInfo = new JPanel(new BorderLayout());
-        String helpRemarksColor = "CCFF99";
+        String helpRemarksColor = Theme.isDark() ? "2A3B26" : "CCFF99";
         // Introductory remarks go at the top as a label
         // TODO: update this to consider 12 and 20 bit numbers rather than 16
         String helpRemarks =
@@ -309,6 +326,7 @@ public class HelpHelpAction extends GuiAction {
         JEditorPane html = new JEditorPane("text/html",
                 loadFiletoStringBuilder(Globals.helpPath + "SyscallHelpPrelude.html") +
                         convertToHTMLTable(data, columnNames).toString() + loadFiletoStringBuilder(Globals.helpPath + "SyscallHelpConclusion.html"));
+        applyDarkHtmlStyle(html);
 
         html.setCaretPosition(0); // this affects scroll position
         html.setEditable(false);
@@ -425,6 +443,7 @@ public class HelpHelpAction extends GuiAction {
                     } catch (Throwable t) {
                         webpagePane = new JEditorPane("text/html", cannotDisplayMessage);
                     }
+                    applyDarkHtmlStyle(webpagePane);
                     webpagePane.addHyperlinkListener(
                             new HyperlinkListener() {
                                 public void hyperlinkUpdate(HyperlinkEvent e) {
@@ -440,6 +459,7 @@ public class HelpHelpAction extends GuiAction {
                                             } catch (Throwable t) {
                                                 pane.setText(cannotDisplayMessage);
                                             }
+                                            applyDarkHtmlStyle(pane);
                                             webpageURL.setText(e.getURL().toString());
                                         }
                                     }
@@ -453,7 +473,7 @@ public class HelpHelpAction extends GuiAction {
                             JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
                     webpageURL = new JTextField(e.getURL().toString(), 50);
                     webpageURL.setEditable(false);
-                    webpageURL.setBackground(Color.WHITE);
+                    webpageURL.setBackground(Theme.surface());
                     JPanel URLPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 4));
                     URLPanel.add(new JLabel("URL: "));
                     URLPanel.add(webpageURL);

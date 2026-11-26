@@ -4,6 +4,7 @@ import rars.util.Binary;
 import rars.util.EditorFont;
 import rars.venus.editors.jeditsyntax.SyntaxStyle;
 import rars.venus.editors.jeditsyntax.SyntaxUtilities;
+import rars.venus.util.Theme;
 
 import javax.swing.*;
 import java.awt.*;
@@ -158,7 +159,11 @@ public class Settings extends Observable {
          * Flag to determine whether to calculate relative paths from the current working directory
          * or from the RARS executable path.
         */
-        DERIVE_CURRENT_WORKING_DIRECTORY("DeriveCurrentWorkingDirectory", false);
+        DERIVE_CURRENT_WORKING_DIRECTORY("DeriveCurrentWorkingDirectory", false),
+        /**
+         * Flag to control whether the GUI uses the dark theme. Takes effect on next launch.
+         */
+        DARK_MODE("DarkMode", false);
 
         // TODO: add option for turning off user trap handling and interrupts
         private String name;
@@ -382,6 +387,13 @@ public class Settings extends Observable {
      */
     private static String[] defaultColorSettingsValues = {
             "0x00e0e0e0", "0", "0x00ffffff", "0", "0x00ffff99", "0", "0x0033ff00", "0", "0x0099ccff", "0", "0x0099cc55", "0", "0x00ffffff", "0x00000000", "0x00eeeeee", "0x00ccccff", "0x00000000"};
+
+    /**
+     * Default color values used instead of {@link #defaultColorSettingsValues} (and the Settings.properties
+     * entries) when the dark theme is active. Must match key by list position.
+     */
+    private static final String[] darkColorSettingsValues = {
+            "0x0026282b", "0x00dfe1e5", "0x001e1f22", "0x00dfe1e5", "0x005c5424", "0x00ffffff", "0x002e5e1e", "0x00ffffff", "0x001f4a70", "0x00ffffff", "0x003e5a1e", "0x00ffffff", "0x001e1f22", "0x00dfe1e5", "0x0026282b", "0x00214283", "0x00dfe1e5"};
 
     interface SystemColorProvider { Color getColor();}
     private SystemColorProvider[] systemColors;
@@ -993,6 +1005,9 @@ public class Settings extends Observable {
             fontStyleSettingsValues[i] = defaultFontStyleSettingsValues[i];
             fontSizeSettingsValues[i] = defaultFontSizeSettingsValues[i];
         }
+        if (Theme.isDark()) {
+            System.arraycopy(darkColorSettingsValues, 0, defaultColorSettingsValues, 0, defaultColorSettingsValues.length);
+        }
         for (int i = 0; i < colorSettingsValues.length; i++) {
             colorSettingsValues[i] = getDefaultColorMode().modeKey;
         }
@@ -1194,8 +1209,13 @@ public class Settings extends Observable {
             }
             for (int i = 0; i < colorSettingsKeys.length; i++) {
                 settingValue = Globals.getPropertyEntry(filename, colorSettingsKeys[i]);
-                if (settingValue != null)
+                if (settingValue == null) continue;
+                if (Theme.isDark()) {
+                    // The properties file only holds light-theme colors; use the built-in dark defaults instead.
+                    colorSettingsValues[i] = defaultColorSettingsValues[i];
+                } else {
                     colorSettingsValues[i] = defaultColorSettingsValues[i] = settingValue;
+                }
             }
         } catch (Exception e) {
             return false;

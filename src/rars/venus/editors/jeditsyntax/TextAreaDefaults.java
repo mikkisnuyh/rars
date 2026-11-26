@@ -10,6 +10,7 @@
 package rars.venus.editors.jeditsyntax;
 
 import rars.Settings;
+import rars.venus.util.Theme;
 
 import javax.swing.*;
 import java.awt.*;
@@ -70,13 +71,13 @@ public class TextAreaDefaults {
         DEFAULTS.cols = 80;
         DEFAULTS.rows = 25;
         DEFAULTS.styles = SyntaxUtilities.getCurrentSyntaxStyles(); // was getDefaultSyntaxStyles()
-        DEFAULTS.caretColor = Color.black; // Color.red;
-        DEFAULTS.selectionColor = new Color(0xccccff);
-        DEFAULTS.lineHighlightColor = new Color(0xeeeeee);//0xe0e0e0);
+        DEFAULTS.caretColor = Theme.pick(Color.black, Theme.DARK_FOREGROUND); // Color.red;
+        DEFAULTS.selectionColor = Theme.pick(new Color(0xccccff), Theme.DARK_SELECTION);
+        DEFAULTS.lineHighlightColor = Theme.pick(new Color(0xeeeeee), Theme.DARK_SURFACE_ALT);//0xe0e0e0);
         DEFAULTS.lineHighlight = rars.Globals.getSettings().getBooleanSetting(Settings.Bool.EDITOR_CURRENT_LINE_HIGHLIGHTING);
-        DEFAULTS.bracketHighlightColor = Color.black;
+        DEFAULTS.bracketHighlightColor = Theme.pick(Color.black, Theme.DARK_FOREGROUND);
         DEFAULTS.bracketHighlight = false; // assembly language doesn't need this.
-        DEFAULTS.eolMarkerColor = new Color(0x009999);
+        DEFAULTS.eolMarkerColor = Theme.pick(new Color(0x009999), new Color(0x4EC9B0));
         DEFAULTS.eolMarkers = false; // true;
         DEFAULTS.paintInvalid = false; //true;
         DEFAULTS.document = new SyntaxDocument();
